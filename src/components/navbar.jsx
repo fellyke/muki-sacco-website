@@ -505,7 +505,7 @@ const Navbar = () => {
             {/* MEMBER LOGIN */}
             <a
               className="muki-login-button"
-              href="https://portal.mukisacco.co.ke/"
+              href="https://portal.mukisacco.co.ke:8009/"
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
