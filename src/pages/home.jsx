@@ -23,7 +23,11 @@ import {
   Coins,
   Tractor,
   FileText,
-  Megaphone,
+  Play,
+  Video,
+  Sparkles,
+  Clock,
+  X,
 } from "lucide-react";
 
 import "./home.css";
@@ -37,85 +41,99 @@ const loans = [
     name: "School Fees Loan",
     description: "Support your family's education plans.",
     icon: GraduationCap,
-    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Boda Boda Loan",
     description: "Finance your motorcycle and grow your income.",
     icon: Bike,
-    image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Ngombe Loan",
     description: "Support your livestock and dairy farming needs.",
     icon: Beef,
-    image: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Biashara Loan",
     description: "Get financing to grow your business.",
     icon: Store,
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Tatua Loan",
     description: "Get financial support for urgent needs.",
     icon: HandCoins,
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "FOSA Loan",
     description: "Access financing through FOSA services.",
     icon: Wallet,
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Self Guaranteed Loan",
     description: "Borrow against your eligible savings.",
     icon: ShieldCheck,
-    image: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Youth Loan",
     description: "Take the next step in your financial journey.",
     icon: Users,
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Water Tank Loan",
     description: "Invest in reliable water storage.",
     icon: Droplets,
-    image: "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Milk Advance",
     description: "Access support for dairy-related needs.",
     icon: Milk,
-    image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Thau Mbau Loan",
     description: "Explore financing for your personal needs.",
     icon: Coins,
-    image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Float Advance",
     description: "Support your short-term cash flow.",
     icon: Wallet,
-    image: "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Asset Financing",
     description: "Finance eligible assets for your goals.",
     icon: Tractor,
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "LPO Financing",
     description: "Support eligible local purchase orders.",
     icon: FileText,
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -126,27 +144,33 @@ const loans = [
 const savings = [
   {
     name: "Ordinary Account",
-    description: "Build a consistent savings habit for everyday goals.",
+    description:
+      "Build a consistent savings habit for everyday goals.",
     icon: PiggyBank,
-    image: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Golden Account",
     description: "Save towards your long-term financial plans.",
     icon: Coins,
-    image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Junior Account",
-    description: "Help children start their financial journey early.",
+    description:
+      "Help children start their financial journey early.",
     icon: GraduationCap,
-    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Super Saver",
     description: "Work towards your bigger savings goals.",
     icon: HandCoins,
-    image: "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=900&q=80",
+    image:
+      "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -199,6 +223,73 @@ const slides = [
 ];
 
 /* =========================================
+   VIDEO CENTRE DATA
+========================================= */
+
+const videos = [
+  {
+    id: 1,
+    title: "Discover Our Latest Loan Products",
+    description:
+      "Learn about MUKI SACCO financing solutions and how they can support your financial goals.",
+    category: "products",
+    thumbnail: "/videos/thumbnails/new-loans.jpg",
+    videoUrl: "/videos/products/new-loans.mp4",
+    tag: "New Products",
+  },
+  {
+    id: 2,
+    title: "How To Use The MUKI Mobile App",
+    description:
+      "A step-by-step guide to accessing and navigating your MUKI SACCO mobile banking application.",
+    category: "tutorials",
+    thumbnail: "/videos/thumbnails/mobile-app.jpg",
+    videoUrl: "/videos/tutorials/mobile-app-guide.mp4",
+    tag: "Mobile App Guide",
+  },
+  {
+    id: 3,
+    title: "How To Check Your Account Balance",
+    description:
+      "Learn how to conveniently check your account information using MUKI digital banking.",
+    category: "tutorials",
+    thumbnail: "/videos/thumbnails/account-balance.jpg",
+    videoUrl: "/videos/tutorials/account-balance.mp4",
+    tag: "Tutorial",
+  },
+  {
+    id: 4,
+    title: "Explore MUKI SACCO Savings Accounts",
+    description:
+      "Discover savings options available to help you achieve your financial goals.",
+    category: "products",
+    thumbnail: "/videos/thumbnails/savings.jpg",
+    videoUrl: "/videos/products/savings.mp4",
+    tag: "Featured Product",
+  },
+  {
+    id: 5,
+    title: "How To Use *850# USSD Banking",
+    description:
+      "Follow this guide to access available SACCO services through USSD banking.",
+    category: "tutorials",
+    thumbnail: "/videos/thumbnails/ussd-banking.jpg",
+    videoUrl: "/videos/tutorials/ussd-guide.mp4",
+    tag: "USSD Guide",
+  },
+  {
+    id: 6,
+    title: "Introducing MUKI SACCO Services",
+    description:
+      "Get to know the financial services and opportunities available to members.",
+    category: "products",
+    thumbnail: "/videos/thumbnails/muki-services.jpg",
+    videoUrl: "/videos/products/muki-services.mp4",
+    tag: "New Services",
+  },
+];
+
+/* =========================================
    REUSABLE SECTION HEADING
 ========================================= */
 
@@ -236,7 +327,9 @@ function Hero() {
   const isAppSlide = slide.type === "app";
 
   const previousSlide = () => {
-    setActive((current) => (current - 1 + slides.length) % slides.length);
+    setActive(
+      (current) => (current - 1 + slides.length) % slides.length
+    );
   };
 
   const nextSlide = () => {
@@ -257,7 +350,11 @@ function Hero() {
           isAppSlide ? "hero-app-image" : "hero-photo-image"
         }`}
         src={slide.image}
-        alt={isAppSlide ? "MUKI SACCO mobile banking application" : ""}
+        alt={
+          isAppSlide
+            ? "MUKI SACCO mobile banking application"
+            : ""
+        }
         aria-hidden={!isAppSlide}
       />
 
@@ -314,7 +411,9 @@ function Hero() {
             <button
               key={item.title}
               type="button"
-              className={active === index ? "hero-dot active" : "hero-dot"}
+              className={
+                active === index ? "hero-dot active" : "hero-dot"
+              }
               onClick={() => setActive(index)}
               aria-label={`Show slide ${index + 1}: ${item.title}`}
               aria-current={active === index ? "true" : undefined}
@@ -393,7 +492,8 @@ function Statistics() {
     {
       value: "36+",
       label: "Years of Service",
-      description: "Providing quality service to our loyal members.",
+      description:
+        "Providing quality service to our loyal members.",
     },
     {
       value: "47,000+",
@@ -432,161 +532,198 @@ function Statistics() {
 }
 
 /* =========================================
-   MUKI SACCO IMAGE ADVERTISEMENT SLIDER
+   MUKI SACCO VIDEO CENTRE
 ========================================= */
 
-function PromoAd() {
- const promotions = [
-  {
-    title: "TURN YOUR DREAMS INTO REALITY",
-    subtitle: "MUKI LOANS",
-    text: "From school fees and farming to business growth and personal development, find a financing solution that moves you forward.",
-    image: "/slides/muki-loans-ad.png",
-    link: "/loans",
-    button: "Explore Our Loans",
-    label: "YOUR DREAMS. OUR SUPPORT.",
-  },
-  {
-    title: "EVERY SHILLING SAVED COUNTS",
-    subtitle: "GROW YOUR SAVINGS",
-    text: "Build a strong financial future through consistent saving. Start today and give your dreams room to grow.",
-    image: "/slides/muki-savings-ad.png",
-    link: "/savings",
-    button: "Start Saving Today",
-    label: "SAVE TODAY. GROW TOMORROW.",
-  },
-  {
-    title: "BANKING THAT MOVES WITH YOU",
-    subtitle: "MUKI MOBILE BANKING",
-    text: "Enjoy convenient access to your SACCO services. Check your account and manage your finances wherever life takes you.",
-    image: "/slides/muki-mobile-banking-ad.png",
-    link: "/digital-banking",
-    button: "Explore Digital Banking",
-    label: "YOUR SACCO AT YOUR FINGERTIPS.",
-  },
-  {
-    title: "MORE THAN SAVINGS AND LOANS",
-    subtitle: "DISCOVER MUKI SERVICES",
-    text: "Enjoy more ways to access financial services, including insurance, agency banking and convenient payment solutions.",
-    image: "/slides/muki-other-services-ad.png",
-    link: "/insurance",
-    button: "Discover Our Services",
-    label: "ONE SACCO. MANY POSSIBILITIES.",
-  },
-];
+function VideoCentre() {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedVideo, setSelectedVideo] = useState(null);
 
-  const [activeAd, setActiveAd] = useState(0);
+  const categories = [
+    { id: "all", label: "All Videos" },
+    { id: "products", label: "Products & Services" },
+    { id: "tutorials", label: "How-To Tutorials" },
+  ];
+
+  const filteredVideos =
+    activeCategory === "all"
+      ? videos
+      : videos.filter(
+          (video) => video.category === activeCategory
+        );
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveAd((current) => (current + 1) % promotions.length);
-    }, 8000);
+    if (!selectedVideo) return;
 
-    return () => clearInterval(timer);
-  }, []);
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setSelectedVideo(null);
+      }
+    };
 
-  const promotion = promotions[activeAd];
+    document.addEventListener("keydown", handleEscape);
 
-  const previousAd = () => {
-    setActiveAd(
-      (current) => (current - 1 + promotions.length) % promotions.length
-    );
-  };
-
-  const nextAd = () => {
-    setActiveAd((current) => (current + 1) % promotions.length);
-  };
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [selectedVideo]);
 
   return (
     <section
-      className="muki-promo-section"
-      aria-label="MUKI SACCO advertisements"
+      className="section video-centre-section"
+      id="video-centre"
     >
       <div className="container">
 
-        <div className="muki-promo-header">
+        <div className="video-centre-heading">
           <div>
-            <span className="eyebrow">DISCOVER MUKI</span>
-            <h2>Explore Our Products & Services</h2>
+            <span className="eyebrow">
+              WATCH. LEARN. GROW.
+            </span>
+
+            <h2>MUKI SACCO Video Centre</h2>
+
+            <p>
+              Discover our latest products, explore SACCO services
+              and learn how to use our digital banking channels
+              through simple video guides.
+            </p>
           </div>
 
-          <span className="muki-promo-count">
-            0{activeAd + 1} / 0{promotions.length}
+          <span className="video-heading-icon">
+            <Video size={30} />
           </span>
         </div>
 
-        <div className="muki-promo-slider">
+        {/* VIDEO CATEGORY FILTERS */}
 
-          <img
-            key={promotion.image}
-            className="muki-promo-image"
-            src={promotion.image}
-            alt={promotion.title}
-          />
-
-          <div className="muki-promo-overlay" />
-
-          <div className="muki-promo-content" key={activeAd}>
-
-            <span className="muki-promo-label">
-              <Megaphone size={15} />
-              {promotion.label}
-            </span>
-
-            <span className="muki-promo-subtitle">
-              {promotion.subtitle}
-            </span>
-
-            <h2>{promotion.title}</h2>
-
-            <p>{promotion.text}</p>
-
-            <Link
-              to={promotion.link}
-              className="muki-promo-link"
-            >
-              {promotion.button}
-              <ArrowRight size={17} />
-            </Link>
-
-          </div>
-
-          <div className="muki-promo-controls">
-
+        <div className="video-category-filters">
+          {categories.map((category) => (
             <button
+              key={category.id}
               type="button"
-              onClick={previousAd}
-              aria-label="Previous advertisement"
+              className={
+                activeCategory === category.id ? "active" : ""
+              }
+              onClick={() => setActiveCategory(category.id)}
             >
-              <ChevronLeft size={21} />
-            </button>
+              {category.id === "tutorials" && (
+                <Smartphone size={16} />
+              )}
 
-            <div className="muki-promo-dots">
-              {promotions.map((item, index) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  className={activeAd === index ? "active" : ""}
-                  onClick={() => setActiveAd(index)}
-                  aria-label={`Show ${item.subtitle} advertisement`}
-                  aria-current={activeAd === index ? "true" : undefined}
+              {category.id === "products" && (
+                <Sparkles size={16} />
+              )}
+
+              {category.label}
+            </button>
+          ))}
+        </div>
+
+        {/* VIDEO CARDS */}
+
+        <div className="video-centre-grid">
+          {filteredVideos.map((video) => (
+            <article className="video-card" key={video.id}>
+
+              <button
+                type="button"
+                className="video-thumbnail"
+                onClick={() => setSelectedVideo(video)}
+                aria-label={`Play ${video.title}`}
+              >
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  loading="lazy"
                 />
-              ))}
-            </div>
 
-            <button
-              type="button"
-              onClick={nextAd}
-              aria-label="Next advertisement"
-            >
-              <ChevronRight size={21} />
-            </button>
+                <span className="video-play-button">
+                  <Play size={24} fill="currentColor" />
+                </span>
 
-          </div>
+                <span className="video-tag">
+                  {video.tag}
+                </span>
+              </button>
 
+              <div className="video-card-content">
+
+                <span className="video-card-category">
+                  {video.category === "tutorials"
+                    ? "DIGITAL BANKING"
+                    : "PRODUCTS & SERVICES"}
+                </span>
+
+                <h3>{video.title}</h3>
+
+                <p>{video.description}</p>
+
+                <div className="video-card-footer">
+                  <span>
+                    <Video size={15} />
+                    MUKI SACCO
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVideo(video)}
+                  >
+                    Watch Video
+                    <Play size={14} />
+                  </button>
+                </div>
+
+              </div>
+            </article>
+          ))}
         </div>
 
       </div>
+
+      {/* VIDEO PLAYER MODAL */}
+
+      {selectedVideo && (
+        <div
+          className="video-modal"
+          onClick={() => setSelectedVideo(null)}
+          role="presentation"
+        >
+          <div
+            className="video-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedVideo.title}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="video-modal-close"
+              onClick={() => setSelectedVideo(null)}
+              aria-label="Close video"
+            >
+              <X size={24} />
+            </button>
+
+            <h3>{selectedVideo.title}</h3>
+
+            <video
+              key={selectedVideo.id}
+              controls
+              autoPlay
+              playsInline
+              poster={selectedVideo.thumbnail}
+              className="video-player"
+              src={selectedVideo.videoUrl}
+            >
+              Your browser does not support video playback.
+            </video>
+
+            <p>{selectedVideo.description}</p>
+
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -600,7 +737,8 @@ function Services() {
     {
       icon: HandCoins,
       title: "Flexible Loans",
-      text: "Explore financing options for your personal and business goals.",
+      text:
+        "Explore financing options for your personal and business goals.",
       link: "/loans",
       label: "Explore loans",
       image: "/slides/Loans and Coins.png",
@@ -609,7 +747,8 @@ function Services() {
     {
       icon: PiggyBank,
       title: "Savings Accounts",
-      text: "Find savings options to help you plan for tomorrow.",
+      text:
+        "Find savings options to help you plan for tomorrow.",
       link: "/savings",
       label: "Explore savings",
       image:
@@ -619,7 +758,8 @@ function Services() {
     {
       icon: Smartphone,
       title: "Digital Banking",
-      text: "Find the available digital channels for your account.",
+      text:
+        "Find the available digital channels for your account.",
       link: "/digital-banking",
       label: "Go digital",
       image:
@@ -688,34 +828,39 @@ function LoanProducts() {
         </div>
 
         <div className="loans-grid">
-          {loans.slice(0, 4).map(({ name, description, icon: Icon, image }) => (
-            <article className="loan-card" key={name}>
-              <img
-                className="loan-image"
-                src={image}
-                alt={`${name} illustrative photograph`}
-                loading="lazy"
-              />
+          {loans.slice(0, 4).map(
+            ({ name, description, icon: Icon, image }) => (
+              <article className="loan-card" key={name}>
+                <img
+                  className="loan-image"
+                  src={image}
+                  alt={`${name} illustrative photograph`}
+                  loading="lazy"
+                />
 
-              <div className="loan-card-content">
-                <div className="loan-card-top">
-                  <span className="loan-icon">
-                    <Icon size={24} />
-                  </span>
+                <div className="loan-card-content">
+                  <div className="loan-card-top">
+                    <span className="loan-icon">
+                      <Icon size={24} />
+                    </span>
 
-                  <ArrowRight className="loan-arrow" size={19} />
+                    <ArrowRight
+                      className="loan-arrow"
+                      size={19}
+                    />
+                  </div>
+
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+
+                  <Link className="loan-link" to="/contact">
+                    Enquire now
+                    <ArrowRight size={15} />
+                  </Link>
                 </div>
-
-                <h3>{name}</h3>
-                <p>{description}</p>
-
-                <Link className="loan-link" to="/contact">
-                  Enquire now
-                  <ArrowRight size={15} />
-                </Link>
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          )}
         </div>
 
         <div className="center-actions">
@@ -744,33 +889,35 @@ function Savings() {
         />
 
         <div className="savings-grid">
-          {savings.map(({ name, description, icon: Icon, image }, index) => (
-            <article
-              className={`saving-card saving-card-${index + 1}`}
-              key={name}
-            >
-              <img
-                className="saving-image"
-                src={image}
-                alt={`${name} illustrative savings photograph`}
-                loading="lazy"
-              />
+          {savings.map(
+            ({ name, description, icon: Icon, image }, index) => (
+              <article
+                className={`saving-card saving-card-${index + 1}`}
+                key={name}
+              >
+                <img
+                  className="saving-image"
+                  src={image}
+                  alt={`${name} illustrative savings photograph`}
+                  loading="lazy"
+                />
 
-              <div className="saving-card-content">
-                <span className="saving-icon">
-                  <Icon size={26} />
-                </span>
+                <div className="saving-card-content">
+                  <span className="saving-icon">
+                    <Icon size={26} />
+                  </span>
 
-                <h3>{name}</h3>
-                <p>{description}</p>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
 
-                <Link className="text-link" to="/contact">
-                  Learn more
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </article>
-          ))}
+                  <Link className="text-link" to="/contact">
+                    Learn more
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </article>
+            )
+          )}
         </div>
       </div>
     </section>
@@ -850,7 +997,9 @@ function DigitalBankingPreview() {
     <section className="section digital-section" id="digital-banking">
       <div className="container digital-grid">
         <div className="digital-copy">
-          <span className="eyebrow">BANKING THAT MOVES WITH YOU</span>
+          <span className="eyebrow">
+            BANKING THAT MOVES WITH YOU
+          </span>
 
           <h2>Stay Connected To Your Finances</h2>
 
@@ -928,7 +1077,9 @@ function DigitalBankingPreview() {
                 </span>
               </div>
 
-              <div className="phone-footer">Pamoja Twajenga</div>
+              <div className="phone-footer">
+                Pamoja Twajenga
+              </div>
             </div>
           </div>
 
@@ -1061,15 +1212,25 @@ export default function Home() {
   return (
     <main className="home-page">
       <Hero />
+
       <Highlights />
+
       <Statistics />
-      <PromoAd />
+
+      <VideoCentre />
+
       <Services />
+
       <LoanProducts />
+
       <Savings />
+
       <Partners />
+
       <AboutPreview />
+
       <DigitalBankingPreview />
+
       <Branches />
     </main>
   );
