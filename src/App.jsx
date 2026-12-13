@@ -3,6 +3,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
 } from "react-router-dom";
 
 import Navbar from "./components/navbar";
@@ -10,7 +11,7 @@ import Footer from "./components/footer";
 import ScrollToTop from "./components/ScrolltoTop";
 import Chatbot from "./components/chatbot";
 import WhatsAppButton from "./components/WhatsAppButton";
-
+import SEO from "./components/SEO";
 
 import Home from "./pages/home";
 import About from "./pages/about";
@@ -24,12 +25,13 @@ import Contact from "./pages/contact";
 import Insurance from "./pages/insurance";
 import AppSelfRegistration from "./pages/AppSelfRegistration";
 
-
 import "./index.css";
 
 function SiteLayout() {
   return (
     <>
+      <SEO />
+
       <ScrollToTop />
       <Navbar />
 
@@ -52,8 +54,19 @@ function SiteLayout() {
 
         {/* App Self Registration */}
         <Route
-          path="/AppSelfRegistration"
+          path="/app-self-registration"
           element={<AppSelfRegistration />}
+        />
+
+        {/* Redirect old registration URL */}
+        <Route
+          path="/AppSelfRegistration"
+          element={
+            <Navigate
+              to="/app-self-registration"
+              replace
+            />
+          }
         />
 
         {/* Page Not Found */}
@@ -72,8 +85,8 @@ function SiteLayout() {
       </Routes>
 
       <Footer />
-      <Chatbot/>
-      <WhatsAppButton/>
+      <Chatbot />
+      <WhatsAppButton />
     </>
   );
 }
