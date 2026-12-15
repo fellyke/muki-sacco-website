@@ -70,6 +70,8 @@ function getResponse(message) {
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [showAskNotification, setShowAskNotification] = useState(false);
 
   const [messages, setMessages] = useState([
     {
@@ -79,31 +81,87 @@ export default function Chatbot() {
   ]);
 
   const latestAnswerRef = useRef(null);
+  const typingTimerRef = useRef(null);
 
-  // Scroll to the latest answer after each conversation
+  // Show Ask MUKI notification after 3 seconds
   useEffect(() => {
-    if (isOpen && messages.length > 1) {
+    if (isOpen) return;
+
+    const timer = setTimeout(() => {
+      setShowAskNotification(true);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+
+  // Hide notification automatically after 6 seconds
+  useEffect(() => {
+    if (!showAskNotification) return;
+
+    const timer = setTimeout(() => {
+      setShowAskNotification(false);
+    }, 6000);
+
+    return () => clearTimeout(timer);
+  }, [showAskNotification]);
+
+  // Scroll to latest message or typing indicator
+  useEffect(() => {
+    if (isOpen) {
       latestAnswerRef.current?.scrollIntoView({
         behavior: "smooth",
-        block: "start",
+        block: "nearest",
       });
     }
-  }, [messages, isOpen]);
+  }, [messages, isOpen, isTyping]);
 
+  // Clean up typing timer when component unmounts
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current) {
+        clearTimeout(typingTimerRef.current);
+      }
+    };
+  }, []);
+
+  function openChat() {
+    setIsOpen(true);
+    setShowAskNotification(false);
+  }
+
+  // Send message and display typing animation
   function sendMessage(text = message) {
     const userMessage = text.trim();
 
-    if (!userMessage) return;
+    if (!userMessage || isTyping) return;
 
     const botResponse = getResponse(userMessage);
 
+    // Display visitor message immediately
     setMessages((previous) => [
       ...previous,
-      { sender: "user", text: userMessage },
-      { sender: "bot", text: botResponse },
+      {
+        sender: "user",
+        text: userMessage,
+      },
     ]);
 
     setMessage("");
+    setIsTyping(true);
+
+    // Simulate chatbot typing
+    typingTimerRef.current = setTimeout(() => {
+      setMessages((previous) => [
+        ...previous,
+        {
+          sender: "bot",
+          text: botResponse,
+        },
+      ]);
+
+      setIsTyping(false);
+      typingTimerRef.current = null;
+    }, 1200);
   }
 
   function handleSubmit(event) {
@@ -113,16 +171,22 @@ export default function Chatbot() {
 
   return (
     <div className="muki-chatbot">
+
+      {/* CHAT WINDOW */}
       {isOpen && (
         <section className="chat-window">
 
+          {/* CHAT HEADER */}
           <header className="chat-header">
+
             <img src="/logo.png" alt="MUKI SACCO logo" />
 
             <div className="chat-header-info">
               <h3>MUKI SACCO Assistant</h3>
+
               <span>
-                <i className="online-dot"></i> Here to help you
+                <i className="online-dot"></i>
+                Here to help you
               </span>
             </div>
 
@@ -133,8 +197,10 @@ export default function Chatbot() {
             >
               ×
             </button>
+
           </header>
 
+          {/* CHAT MESSAGES */}
           <div className="chat-messages">
 
             {messages.map((item, index) => (
@@ -147,6 +213,7 @@ export default function Chatbot() {
                 }
                 className={`message-row ${item.sender}`}
               >
+
                 {item.sender === "bot" && (
                   <img src="/logo.png" alt="" />
                 )}
@@ -154,41 +221,85 @@ export default function Chatbot() {
                 <div className="message-bubble">
                   {item.text}
                 </div>
+
               </div>
             ))}
 
+            {/* TYPING INDICATOR */}
+            {isTyping && (
+              <div
+                className="message-row bot typing-row"
+                ref={latestAnswerRef}
+              >
+
+                <img src="/logo.png" alt="" />
+
+                <div className="typing-bubble">
+
+                  <div className="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <small>MUKI is typing...</small>
+
+                </div>
+
+              </div>
+            )}
+
+            {/* QUICK QUESTIONS */}
             <div className="quick-questions">
+
               <p>What else would you like to know?</p>
 
               {quickQuestions.map((question) => (
                 <button
                   key={question}
                   onClick={() => sendMessage(question)}
+                  disabled={isTyping}
                 >
                   {question}
                   <span>›</span>
                 </button>
               ))}
+
             </div>
+
+            <div ref={latestAnswerRef} />
 
           </div>
 
+          {/* CHAT INPUT */}
           <form
             className="chat-input-area"
             onSubmit={handleSubmit}
           >
+
             <input
               type="text"
-              placeholder="Type your message..."
+              placeholder={
+                isTyping
+                  ? "MUKI is typing..."
+                  : "Type your message..."
+              }
               value={message}
               onChange={(event) => setMessage(event.target.value)}
+              disabled={isTyping}
             />
 
-            <button type="submit" aria-label="Send message">
-                  ➤
+            <button
+              type="submit"
+              aria-label="Send message"
+              disabled={isTyping || !message.trim()}
+            >
+              ➤
             </button>
+
           </form>
 
+          {/* CHAT FOOTER */}
           <div className="chat-footer">
             Powered by MUKI SACCO
           </div>
@@ -196,17 +307,51 @@ export default function Chatbot() {
         </section>
       )}
 
+      {/* ASK MUKI NOTIFICATION */}
+      {!isOpen && showAskNotification && (
+        <button
+          className="ask-muki-notification"
+          onClick={openChat}
+          aria-label="Ask MUKI SACCO a question"
+        >
+
+          <span className="ask-muki-dot"></span>
+
+          <span>Ask MUKI</span>
+
+          <span className="ask-muki-arrow">›</span>
+
+        </button>
+      )}
+
+      {/* CHAT LAUNCHER */}
       <button
         className="chat-launcher"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close chat" : "Open MUKI SACCO chat"}
+        onClick={() => {
+          if (isOpen) {
+            setIsOpen(false);
+          } else {
+            openChat();
+          }
+        }}
+        aria-label={
+          isOpen
+            ? "Close chat"
+            : "Open MUKI SACCO chat"
+        }
       >
+
         {isOpen ? (
           <span className="launcher-close">×</span>
         ) : (
-          <img src="/logo.png" alt="Chat with MUKI SACCO" />
+          <img
+            src="/logo.png"
+            alt="Chat with MUKI SACCO"
+          />
         )}
+
       </button>
+
     </div>
   );
-}
+            }
