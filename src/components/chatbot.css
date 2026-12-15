@@ -1,4 +1,8 @@
 
+/* =========================================
+   MUKI SACCO CHATBOT
+========================================= */
+
 .muki-chatbot {
   position: fixed;
   right: 25px;
@@ -6,6 +10,10 @@
   z-index: 9999;
   font-family: inherit;
 }
+
+/* =========================================
+   CHAT LAUNCHER
+========================================= */
 
 .chat-launcher {
   width: 72px;
@@ -45,6 +53,10 @@
   color: #ffffff;
 }
 
+/* =========================================
+   CHAT WINDOW
+========================================= */
+
 .chat-window {
   position: absolute;
   bottom: 85px;
@@ -59,6 +71,10 @@
   display: flex;
   flex-direction: column;
 }
+
+/* =========================================
+   CHAT HEADER
+========================================= */
 
 .chat-header {
   background: #60B4AC;
@@ -107,6 +123,10 @@
   font-size: 28px;
   cursor: pointer;
 }
+
+/* =========================================
+   CHAT MESSAGES
+========================================= */
 
 .chat-messages {
   flex: 1;
@@ -160,6 +180,10 @@
   border-top-right-radius: 3px;
 }
 
+/* =========================================
+   QUICK QUESTIONS
+========================================= */
+
 .quick-questions {
   display: flex;
   flex-direction: column;
@@ -184,12 +208,102 @@
   cursor: pointer;
   display: flex;
   justify-content: space-between;
+  transition: all 0.2s ease;
 }
 
 .quick-questions button:hover {
   border-color: #60B4AC;
   background: #F0FAF9;
 }
+
+.quick-questions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MUKI TYPING INDICATOR
+========================================= */
+
+.typing-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: typingAppear 0.3s ease;
+}
+
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #ffffff;
+  border: 1px solid #E7EEEE;
+  border-radius: 13px 13px 13px 3px;
+
+  padding: 12px 14px;
+}
+
+.typing-bubble small {
+  color: #657B84;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  background: #60B4AC;
+  border-radius: 50%;
+
+  animation: mukiTyping 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes mukiTyping {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes typingAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   CHAT INPUT
+========================================= */
 
 .chat-input-area {
   display: flex;
@@ -222,7 +336,21 @@
   color: white;
   cursor: pointer;
   font-size: 19px;
+  transition: all 0.2s ease;
 }
+
+.chat-input-area button:hover {
+  background: #60B4AC;
+}
+
+.chat-input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   CHAT FOOTER
+========================================= */
 
 .chat-footer {
   text-align: center;
@@ -232,7 +360,76 @@
   background: #ffffff;
 }
 
+/* =========================================
+   ASK MUKI NOTIFICATION
+========================================= */
+
+.ask-muki-notification {
+  position: absolute;
+  right: 82px;
+  bottom: 13px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 17px;
+
+  background: #ffffff;
+  color: #263F4A;
+
+  border: 1px solid rgba(96, 180, 172, 0.35);
+  border-radius: 30px;
+
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.15);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  animation: askMukiAppear 0.5s ease forwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ask-muki-notification:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(38, 63, 74, 0.2);
+}
+
+.ask-muki-dot {
+  width: 9px;
+  height: 9px;
+  background: #60B4AC;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(96, 180, 172, 0.15);
+}
+
+.ask-muki-arrow {
+  font-size: 21px;
+  color: #2196C7;
+  line-height: 1;
+}
+
+@keyframes askMukiAppear {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 480px) {
+
   .muki-chatbot {
     right: 15px;
     bottom: 15px;
@@ -250,5 +447,29 @@
   .chat-launcher {
     width: 60px;
     height: 60px;
+  }
+
+  .ask-muki-notification {
+    right: 70px;
+    bottom: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots span,
+  .typing-row,
+  .ask-muki-notification {
+    animation: none;
+  }
+
+  .chat-launcher,
+  .ask-muki-notification {
+    transition: none;
   }
 }
