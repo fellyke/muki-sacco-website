@@ -311,15 +311,49 @@ function ChairmanSection() {
             </p>
 
             <p>
-              Muki Sacco Board and supervisory Committee Members represent a
+              Muki Sacco Board and Supervisory Committee Members represent a
               wide array of experience and expertise. We have individuals
               elected to the Board with decades of service. They enhance the
-              Sacco with skills sets including finance, accounting, HR, and
+              Sacco with skill sets including finance, accounting, HR, and
               business development.
             </p>
 
+            <p>
+              Since being licensed by SASRA in 2014, the Sacco has grown to
+              over 1 Billion in assets, with nearly 100 employees in our
+              9 branches, serving over 50,000 members.
+            </p>
+
+            <p>
+              Jim Collins once said, "Great Vision Without Great People is
+              Irrelevant". The Board and Management recognize that our human
+              capital is our greatest asset. We therefore continue to invest
+              in our staff through capacity building and training in areas
+              such as customer service, product knowledge, CRM and credit
+              management.
+            </p>
+
+            <p>
+              We are committed to conservative operations and creating value
+              for our members. We will continue to work in the best interests
+              of our members to ensure that Muki Sacco serves your needs today
+              and your family's needs tomorrow.
+            </p>
+
+            <p>
+              I take this opportunity to thank my fellow directors and the
+              Supervisory Committee, our staff, shareholders and members for
+              their continued trust, commitment and contributions towards
+              the growth and success of our Sacco.
+            </p>
+
+            <p>
+              Thank you for the faith and trust you place in us, and thank
+              you for being part of an amazing success story.
+            </p>
+
             <div className="team-message-signature">
-              <span>Yours faithfully,</span>
+              <span>Sincerely,</span>
               <strong>John Gichigi</strong>
               <small>SACCO Chairman</small>
             </div>
