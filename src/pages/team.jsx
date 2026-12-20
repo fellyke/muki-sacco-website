@@ -43,6 +43,7 @@ const supervisoryMembers = [];
 
 const management = [
   { name: "Violet Ndung'u", role: "Chief Executive Officer", image: "/leadership/management/CEO.png" },
+  {name :"Moses  Kamau" , role :"Finance Manager", image :"/leadership/management/MOSES.png"},
   { name: "Zipporah Chege", role: "Credit Manager", image: "/leadership/management/zipporah.png" },
   { name: "Janet Mutuku", role: "ICT Manager", image: "/leadership/management/janet.png" },
   { name: "Nathan Mbogo", role: "Internal Audit", image: "/leadership/management/nathan.png" },
